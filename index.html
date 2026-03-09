@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://syleniainc.com/demos/Exploration/index.html">
+    
+    <!-- Title and Description -->
+    <title>Exploration — Interactive Audio-Visual Journey | Sylenia Inc.</title>
+    <meta name="description" content="An immersive audio-visual experience combining geometric animations, scroll-driven effects, and dynamic soundscapes. A creative exploration of consciousness and light. Created by Sylenia Inc.">
+    <meta name="author" content="Csaba Farkas - Sylenia Inc.">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="../../favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="../../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="Exploration — Interactive Audio-Visual Journey">
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://syleniainc.com/sylenia_og_image.jpg">
+    <meta property="og:url" content="https://syleniainc.com/demos/Exploration/index.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:description" content="An immersive audio-visual experience combining geometric animations, scroll-driven effects, and dynamic soundscapes.">
+    <meta property="og:site_name" content="Sylenia Inc.">
+    <meta name="twitter:image:alt" content="Exploration Demo by Sylenia Inc.">
+    
+    <!-- Keywords -->
+    <meta name="keywords" content="Interactive experience, Audio-visual demo, GSAP animation, Scroll effects, Creative coding, WebGL, Geometric animation, Sound design, Sylenia Inc demos">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Exploration — Interactive Audio-Visual Journey",
+        "description": "An immersive audio-visual experience combining geometric animations, scroll-driven effects, and dynamic soundscapes exploring consciousness and light",
+        "author": {
+          "@type": "Person",
+          "name": "Csaba Farkas",
+          "jobTitle": "Full-Stack Developer, Cybersecurity Specialist",
+          "url": "https://syleniainc.com",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Sylenia Inc."
+          }
+        },
+        "url": "https://syleniainc.com/demos/Exploration/index.html",
+        "genre": "Interactive Audio-Visual Experience",
+        "keywords": "GSAP, scroll animation, audio-visual, interactive demo, creative coding"
+      }
+    </script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./exploration.css">
+    
+  </head>
+
+  <body class="loading-active">
+    <noscript>
+      <p style="color: white; text-align: center; padding: 20px; font-family: 'PPSupplyMono', monospace;">
+        JavaScript is required to view this interactive audio-visual experience. Please enable it in your browser settings.
+      </p>
+    </noscript>
+
+    <header class="site-header">
+      <div class="header-container">
+        <div class="logo-container">
+          <div class="logo-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <ul>
+            <li>
+              <a href="#" class="active">CREATIVE JOURNEY</a>
+              <div class="nav-hover-square"></div>
+            </li>
+            <li>
+              <a href="#">ABOUT</a>
+              <div class="nav-hover-square"></div>
+            </li>
+            <li>
+              <a href="#">SOUND</a>
+              <div class="nav-hover-square"></div>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="contact-link">
+          <a href="https://www.linkedin.com/in/csaba-farkas-chess-trainer-scrum-master-coach/" target="_blank" rel="noopener noreferrer">CONNECT</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="gradient-reveal"></div>
+
+    <div id="bottomGradualBlur" class="gradual-blur gradual-blur-page" aria-hidden="true"></div>
+
+    <div class="audio-enable">
+      <div class="audio-enable-panel">
+        <p class="audio-enable-copy">
+          <span>ENTER EXPERIENCE</span><br />
+          <span class="audio-copy-accent">WITH AUDIO</span>
+        </p>
+        <div class="audio-enable-scan" aria-hidden="true"></div>
+        <button type="button" class="enable-button" id="enableBtn">START</button>
+      </div>
+    </div>
+
+    <div class="preloader" id="preloader">
+      <div class="preloader-panel">
+        <p class="preloader-label">SYNCING CITY GRID</p>
+        <span id="counter">[000]</span>
+        <div class="preloader-bar" aria-hidden="true">
+          <span class="preloader-bar-glow" id="preloaderBar"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="geometric-background">
+      <svg class="geometric-svg" viewBox="0 0 1920 1080">
+        <g id="grid-lines"></g>
+
+        <text class="geometric-text" x="100" y="100">THE CREATIVE</text>
+        <text class="geometric-text" x="100" y="115">PROCESS</text>
+
+        <text class="geometric-text" x="1720" y="100">THE ESSENCE</text>
+        <text class="geometric-text" x="1720" y="115">OF SOUND</text>
+
+        <text class="geometric-text" x="1620" y="980">BETWEEN THE</text>
+        <text class="geometric-text" x="1620" y="995">HEARTBEATS</text>
+      </svg>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="startClickSound" preload="auto">
+      <source src="./assets/audio/preloader-2s-001.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="preloaderSound" preload="auto">
+      <source src="./assets/audio/preloader-5s-001.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="scrollSound1" loop preload="auto">
+      <source src="./assets/audio/glitch-fx-001.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="scrollSound2" loop preload="auto">
+      <source src="./assets/audio/glitch-fx-001.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="scrollSound3" loop preload="auto">
+      <source src="./assets/audio/glitch-fx-001.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="hoverSound" preload="auto">
+      <source src="./assets/audio/preloader-2s-001.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="backgroundMusic" loop preload="auto">
+      <source src="./assets/audio/lxstnght-night-angel.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="section section-1">
+      <video class="section-video" loop muted playsinline preload="metadata">
+        <source media="(max-width: 768px)" src="./assets/images/cyber1-mobile.mp4" type="video/mp4">
+        <source src="./assets/images/cyber1.mp4" type="video/mp4">
+      </video>
+      <div class="section-content">
+        <div class="cyber-header cyber-header-1">
+          <p class="cyber-kicker">SECTOR-01 // NEON DISTRICT</p>
+          <h2 class="cyber-title">
+            <span class="cyber-title-line">NEON</span>
+            <span class="cyber-title-line cyber-title-line-alt">ASCENT</span>
+          </h2>
+          <p class="cyber-meta">SKYLINE RELAYS HUM WITH ELECTRIC RAIN AND MIDNIGHT TRAFFIC.</p>
+          <div class="cyber-accent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-2">
+      <video class="section-video" loop muted playsinline preload="none">
+        <source media="(max-width: 768px)" src="./assets/images/cyber2-mobile.mp4" type="video/mp4">
+        <source src="./assets/images/cyber2.mp4" type="video/mp4">
+      </video>
+      <div class="section-content">
+        <div class="cyber-header cyber-header-2">
+          <p class="cyber-kicker">SECTOR-02 // SIGNAL MARKET</p>
+          <h2 class="cyber-title">
+            <span class="cyber-title-line">GLITCH</span>
+            <span class="cyber-title-line cyber-title-line-alt">BOULEVARD</span>
+          </h2>
+          <p class="cyber-meta">HOLOGRAPHIC ADS FRACTURE ACROSS WET CONCRETE AND GLASS.</p>
+          <div class="cyber-accent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-3">
+      <video class="section-video" id="video3" loop playsinline preload="none">
+        <source media="(max-width: 768px)" src="./assets/images/cyber3-mobile.mp4" type="video/mp4">
+        <source src="./assets/images/cyber3.mp4" type="video/mp4">
+      </video>
+      <div class="section-content">
+        <div class="cyber-header cyber-header-3">
+          <p class="cyber-kicker">SECTOR-03 // EDGE TERMINAL</p>
+          <h2 class="cyber-title">
+            <span class="cyber-title-line">NIGHT</span>
+            <span class="cyber-title-line cyber-title-line-alt">UPLINK</span>
+          </h2>
+          <p class="cyber-meta">VERTICAL CITY GRIDS PULSE WITH SYNTHETIC STARS AND STATIC.</p>
+          <div class="cyber-accent"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-content-section">
+        <div class="footer-content">
+          <div class="footer-left">
+            <p>THE DARKNESS</p>
+            <p>IS WHERE</p>
+            <p>LIGHT IS BORN</p>
+            <p>EMPTINESS</p>
+            <p>CREATES SPACE</p>
+            <p>FOR HEALING</p>
+          </div>
+          <div class="footer-right">
+            <p>CREATIVITY FLOWS THROUGH</p>
+            <p>INFINITE PATHWAYS</p>
+            <p>CONSCIOUSNESS EXPANDS</p>
+            <p>INTO BOUNDLESS REALMS</p>
+            <p>OF LIGHT AND POSSIBILITY</p>
+            <p>WHERE HEALING BECOMES ART</p>
+          </div>
+        </div>
+        <div class="footer-credits">
+          <p>Sound Design & Music by <a href="https://open.spotify.com/artist/6YXgRMajnjib8j6Cxzcryp?si=iiLnt59BRp6QgKGizkG5Zg" target="_blank" rel="noopener noreferrer">@LXSTNGHT</a> • Demo by <a href="https://www.syleniainc.com" target="_blank" rel="noopener noreferrer">Sylenia Inc.</a></p>
+        </div>
+      </div>
+      <div class="footer-svg-section">
+        <div class="footer-svg footer-svg-host" id="footerSvgHost" data-src="./assets/images/arrival-text.svg" aria-label="Arrival"></div>
+      </div>
+    </footer>
+    
+    <!-- External Libraries - Self-hosted for reliability -->
+    <script src="./gsap.min.js"></script>
+    <script src="./ScrollTrigger.min.js"></script>
+    <script src="./lenis.min.js"></script>
+    <script src="./DrawSVGPlugin.min.js"></script>
+    
+    <!-- Main Script -->
+    <script src="./exploration.js"></script>
+  </body>
+</html>
